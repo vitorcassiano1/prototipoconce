@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoPrime Veículos</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;900&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Lato', sans-serif; color: #1c1c1c; background: #fff; }
+
+/* NAV */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 60px; height: 68px;
+  background: #fff; border-bottom: 1px solid #ebebeb;
+  position: sticky; top: 0; z-index: 99;
+}
+.logo { font-family: 'Raleway', sans-serif; font-size: 1.4rem; font-weight: 900; letter-spacing: 1px; }
+.logo span { color: #c0392b; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { text-decoration: none; color: #555; font-size: 0.9rem; font-weight: 400; transition: color .2s; }
+.nav-links a:hover { color: #c0392b; }
+.nav-btn {
+  background: #c0392b; color: #fff; border: none;
+  padding: 10px 22px; border-radius: 4px;
+  font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  font-family: 'Raleway', sans-serif;
+  transition: background .2s;
+}
+.nav-btn:hover { background: #a93226; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(to right, #1a1a1a 50%, #2a2a2a 100%);
+  padding: 90px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px;
+}
+.hero-text { max-width: 520px; }
+.hero-tag {
+  font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+  color: #c0392b; margin-bottom: 16px;
+}
+.hero-title {
+  font-family: 'Raleway', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 900; color: #fff; line-height: 1.1;
+  margin-bottom: 18px;
+}
+.hero-title span { color: #c0392b; }
+.hero-desc { font-size: 1rem; color: #aaa; line-height: 1.7; margin-bottom: 30px; font-weight: 300; }
+.hero-actions { display: flex; gap: 14px; }
+.btn-red {
+  background: #c0392b; color: #fff; padding: 13px 28px;
+  border: none; border-radius: 4px; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; font-family: 'Raleway', sans-serif;
+  transition: background .2s; text-decoration: none;
+}
+.btn-red:hover { background: #a93226; }
+.btn-outline {
+  background: transparent; color: #fff; padding: 13px 28px;
+  border: 1px solid rgba(255,255,255,0.3); border-radius: 4px;
+  font-size: 0.9rem; cursor: pointer; font-family: 'Raleway', sans-serif;
+  transition: border-color .2s; text-decoration: none;
+}
+.btn-outline:hover { border-color: #fff; }
+.hero-numbers {
+  display: flex; gap: 40px;
+  border-left: 1px solid rgba(255,255,255,0.1);
+  padding-left: 50px;
+}
+.hero-num h3 {
+  font-family: 'Raleway', sans-serif;
+  font-size: 2.4rem; font-weight: 900; color: #fff; line-height: 1;
+}
+.hero-num h3 span { color: #c0392b; }
+.hero-num p { font-size: 0.78rem; color: #777; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+/* SECTION HEADER */
+.section { padding: 72px 60px; }
+.section.gray { background: #f8f8f8; }
+.sec-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: #c0392b; margin-bottom: 8px; }
+.sec-title { font-family: 'Raleway', sans-serif; font-size: 2rem; font-weight: 900; margin-bottom: 10px; }
+.sec-title span { color: #c0392b; }
+.sec-desc { font-size: 0.95rem; color: #777; line-height: 1.7; max-width: 500px; margin-bottom: 40px; }
+
+/* VEHICLE CARDS */
+.cars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.car-card {
+  background: #fff; border: 1px solid #ebebeb; border-radius: 8px;
+  overflow: hidden; transition: box-shadow .2s, transform .2s;
+}
+.car-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.1); transform: translateY(-3px); }
+.car-img {
+  height: 180px; background: #f3f3f3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; border-bottom: 1px solid #ebebeb;
+  position: relative;
+}
+.car-badge {
+  position: absolute; top: 12px; right: 12px;
+  font-size: 11px; font-weight: 600; padding: 4px 10px;
+  border-radius: 20px;
+}
+.available { background: #edf7f2; color: #1a7a4a; }
+.sold { background: #fdf1f0; color: #c0392b; }
+.reserved { background: #fef8ee; color: #92580a; }
+.car-body { padding: 18px 20px; }
+.car-brand { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #aaa; margin-bottom: 4px; }
+.car-name { font-family: 'Raleway', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+.car-specs { display: flex; gap: 16px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0; }
+.car-spec { font-size: 12px; color: #888; }
+.car-spec strong { display: block; font-size: 13px; color: #333; font-weight: 600; }
+.car-footer { display: flex; align-items: center; justify-content: space-between; }
+.car-price { font-family: 'Raleway', sans-serif; font-size: 1.15rem; font-weight: 900; color: #1c1c1c; }
+.car-price small { font-family: 'Lato', sans-serif; font-size: 11px; color: #aaa; font-weight: 400; }
+.car-cta {
+  font-size: 12px; font-weight: 600; color: #c0392b;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Raleway', sans-serif;
+}
+
+/* WHY US */
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.why-item { text-align: center; padding: 32px 20px; }
+.why-icon { font-size: 2.2rem; margin-bottom: 14px; }
+.why-title { font-family: 'Raleway', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.why-desc { font-size: 0.88rem; color: #888; line-height: 1.6; }
+
+/* CONTACT */
+.contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.contact-info h3 { font-family: 'Raleway', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; }
+.contact-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+.ci-icon { font-size: 1.2rem; margin-top: 2px; }
+.ci-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #aaa; margin-bottom: 2px; }
+.ci-value { font-size: 0.95rem; color: #333; }
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%; padding: 12px 14px;
+  border: 1px solid #ddd; border-radius: 4px;
+  font-size: 0.9rem; font-family: 'Lato', sans-serif;
+  color: #333; outline: none; transition: border-color .2s;
+  background: #fff;
+}
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus { border-color: #c0392b; }
+.contact-form textarea { height: 110px; resize: none; }
+.btn-submit {
+  background: #c0392b; color: #fff; border: none;
+  padding: 14px; border-radius: 4px; font-size: 0.9rem;
+  font-weight: 700; cursor: pointer; font-family: 'Raleway', sans-serif;
+  transition: background .2s;
+}
+.btn-submit:hover { background: #a93226; }
+
+/* FOOTER */
+footer {
+  background: #141414; color: #aaa;
+  padding: 40px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo { font-family: 'Raleway', sans-serif; font-size: 1.3rem; font-weight: 900; color: #fff; }
+.footer-logo span { color: #c0392b; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { color: #777; font-size: 0.85rem; text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: #fff; }
+.footer-copy { font-size: 0.8rem; color: #555; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: #1c1c1c; color: #fff;
+  padding: 14px 22px; border-radius: 6px;
+  font-size: 0.88rem; z-index: 999;
+  opacity: 0; transform: translateY(16px);
+  transition: all .3s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 860px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero { flex-direction: column; padding: 60px 24px; }
+  .hero-numbers { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; }
+  .section { padding: 52px 24px; }
+  .cars-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Auto<span>Prime</span></div>
+  <ul class="nav-links">
+    <li><a href="#veiculos">Veículos</a></li>
+    <li><a href="#sobre">Por que nós?</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="nav-btn" onclick="scrollTo('contato')">Fale Conosco</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Concessionária Oficial · Brasília, DF</div>
+    <h1 class="hero-title">O carro dos seus<br>sonhos está <span>aqui.</span></h1>
+    <p class="hero-desc">Veículos novos e seminovos com as melhores condições de financiamento. Atendimento personalizado e total transparência na negociação.</p>
+    <div class="hero-actions">
+      <a href="#veiculos" class="btn-red">Ver Estoque</a>
+      <a href="#contato" class="btn-outline">Agendar Visita</a>
+    </div>
+  </div>
+  <div class="hero-numbers">
+    <div class="hero-num"><h3>24<span>+</span></h3><p>Veículos em estoque</p></div>
+    <div class="hero-num"><h3>8<span>+</span></h3><p>Anos de mercado</p></div>
+    <div class="hero-num"><h3>500<span>+</span></h3><p>Clientes atendidos</p></div>
+  </div>
+</section>
+
+<!-- VEÍCULOS -->
+<section class="section gray" id="veiculos">
+  <div class="sec-label">Estoque</div>
+  <h2 class="sec-title">Nossos <span>Veículos</span></h2>
+  <p class="sec-desc">Confira os modelos disponíveis e entre em contato para agendar um test drive.</p>
+  <div class="cars-grid">
+
+    <div class="car-card">
+      <div class="car-img">i<span class="car-badge available">Disponível</span></div>
+      <div class="car-body">
+        <div class="car-brand">Toyota · 2024</div>
+        <div class="car-name">Corolla XEI 2.0</div>
+        <div class="car-specs">
+          <div class="car-spec"><strong>Flex</strong>Combustível</div>
+          <div class="car-spec"><strong>Automático</strong>Câmbio</div>
+          <div class="car-spec"><strong>18.400 km</strong>Rodagem</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">R$ 130.000<small> à vista</small></div>
+          <button class="car-cta" onclick="showToast('Entre em contato para mais informações!')">Tenho Interesse →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-img">🚙<span class="car-badge reserved">Reservado</span></div>
+      <div class="car-body">
+        <div class="car-brand">Honda · 2023</div>
+        <div class="car-name">Civic EX 1.5 Turbo</div>
+        <div class="car-specs">
+          <div class="car-spec"><strong>Flex</strong>Combustível</div>
+          <div class="car-spec"><strong>CVT</strong>Câmbio</div>
+          <div class="car-spec"><strong>6.200 km</strong>Rodagem</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">R$ 148.990<small> à vista</small></div>
+          <button class="car-cta" onclick="showToast('Este veículo está reservado. Entre na lista de espera!')">Lista de espera →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-img">🛻<span class="car-badge available">Disponível</span></div>
+      <div class="car-body">
+        <div class="car-brand">Toyota · 2024</div>
+        <div class="car-name">Hilux SRX 2.8 4x4</div>
+        <div class="car-specs">
+          <div class="car-spec"><strong>Diesel</strong>Combustível</div>
+          <div class="car-spec"><strong>6AT</strong>Câmbio</div>
+          <div class="car-spec"><strong>0 km</strong>Rodagem</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">R$ 348.990<small> à vista</small></div>
+          <button class="car-cta" onclick="showToast('Entre em contato para mais informações!')">Tenho Interesse →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-img">🚐<span class="car-badge available">Disponível</span></div>
+      <div class="car-body">
+        <div class="car-brand">Jeep · 2023</div>
+        <div class="car-name">Compass Limited 2.0</div>
+        <div class="car-specs">
+          <div class="car-spec"><strong>Diesel</strong>Combustível</div>
+          <div class="car-spec"><strong>9AT</strong>Câmbio</div>
+          <div class="car-spec"><strong>22.800 km</strong>Rodagem</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">R$ 219.990<small> à vista</small></div>
+          <button class="car-cta" onclick="showToast('Entre em contato para mais informações!')">Tenho Interesse →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-img">🚗<span class="car-badge available">Disponível</span></div>
+      <div class="car-body">
+        <div class="car-brand">Volkswagen · 2024</div>
+        <div class="car-name">T-Cross Highline 1.4</div>
+        <div class="car-specs">
+          <div class="car-spec"><strong>Flex</strong>Combustível</div>
+          <div class="car-spec"><strong>Automático</strong>Câmbio</div>
+          <div class="car-spec"><strong>1.200 km</strong>Rodagem</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">R$ 162.500<small> à vista</small></div>
+          <button class="car-cta" onclick="showToast('Entre em contato para mais informações!')">Tenho Interesse →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <div class="car-img">🚗<span class="car-badge sold">Vendido</span></div>
+      <div class="car-body">
+        <div class="car-brand">Chevrolet · 2024</div>
+        <div class="car-name">Onix Plus LTZ 1.0T</div>
+        <div class="car-specs">
+          <div class="car-spec"><strong>Flex</strong>Combustível</div>
+          <div class="car-spec"><strong>Automático</strong>Câmbio</div>
+          <div class="car-spec"><strong>5.600 km</strong>Rodagem</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">R$ 97.490<small> vendido</small></div>
+          <button class="car-cta" style="color:#aaa;cursor:default">Indisponível</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- POR QUE NÓS -->
+<section class="section" id="sobre">
+  <div class="sec-label">Diferenciais</div>
+  <h2 class="sec-title">Por que escolher a <span>AutoPrime?</span></h2>
+  <p class="sec-desc">Mais de 8 anos oferecendo a melhor experiência de compra de veículos em Brasília.</p>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">Garantia Total</div>
+      <div class="why-desc">Todos os seminovos passam por revisão completa e saem com garantia de 6 meses.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">💳</div>
+      <div class="why-title">Financiamento Fácil</div>
+      <div class="why-desc">Parceria com os principais bancos. Aprovação rápida, mesmo com restrições.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🔄</div>
+      <div class="why-title">Aceito seu Usado</div>
+      <div class="why-desc">Avaliamos seu veículo atual na hora e usamos como entrada no novo.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">📋</div>
+      <div class="why-title">Documentação Inclusa</div>
+      <div class="why-desc">Cuidamos de toda a burocracia de transferência sem custo adicional.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section gray" id="contato">
+  <div class="sec-label">Fale Conosco</div>
+  <h2 class="sec-title">Entre em <span>Contato</span></h2>
+  <p class="sec-desc">Tire suas dúvidas, agende uma visita ou solicite uma proposta personalizada.</p>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>Visite nossa loja</h3>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div><div class="ci-label">Endereço</div><div class="ci-value">SEPS 712/912 Bloco A, Asa Sul<br>Brasília – DF, 70390-125</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div><div class="ci-label">Telefone / WhatsApp</div><div class="ci-value">(61) 3999-0000</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div><div class="ci-label">E-mail</div><div class="ci-value">contato@autoprime.com.br</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🕐</div>
+        <div><div class="ci-label">Horário de Atendimento</div><div class="ci-value">Seg–Sex: 08h às 18h<br>Sábado: 09h às 14h</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <div class="form-row-2">
+          <input type="text" placeholder="Seu nome *">
+          <input type="tel" placeholder="Telefone *">
+        </div>
+        <input type="email" placeholder="Seu e-mail">
+        <select>
+          <option value="">Interesse em...</option>
+          <option>Toyota Corolla 2024</option>
+          <option>Honda Civic 2023</option>
+          <option>Toyota Hilux 2024</option>
+          <option>Jeep Compass 2023</option>
+          <option>VW T-Cross 2024</option>
+          <option>Outro veículo</option>
+        </select>
+        <textarea placeholder="Mensagem ou dúvida..."></textarea>
+        <button class="btn-submit" onclick="submitForm()">Enviar Mensagem</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Auto<span>Prime</span></div>
+  <div class="footer-links">
+    <a href="#veiculos">Veículos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <div class="footer-copy">© 2026 AutoPrime Veículos. Todos os direitos reservados.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+function submitForm() {
+  showToast('✅ Mensagem enviada! Entraremos em contato em breve.');
+}
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
